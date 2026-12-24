@@ -1,5 +1,7 @@
 # Parallax — API Regression & Release Safety Engine
 
+**[Try the live interactive demo](https://parallax-rewa-demo.onrender.com/)** · Hosted on Render's free web service. The first visit after inactivity may take about a minute to wake up. Choose Stock regression and then Fixed release to see the same six requests produce a blocked and passing release gate. Use synthetic test data only.
+
 **Same request. Different reality.** A local developer tool for finding breaking changes that ordinary HTTP status checks can miss. It replays identical sanitized synthetic marketplace requests against a stable FastAPI service and a candidate version, validates both results, and blocks releases when a meaningful change is detected.
 
 The demonstration is intentionally bounded to a synthetic marketplace; it is not a production traffic recorder, network proxy or production deployment gate.
