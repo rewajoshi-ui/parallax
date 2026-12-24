@@ -25,6 +25,6 @@ The measurements include the twelve in-process HTTP requests, test-client overhe
 - HTTP 503 outage: 0/6 pass
 
 ## Verification boundaries
-Python unit and HTTP integration tests passed. The browser was not verified at the time of the initial run because the installed Chromium launcher had no browser binary. A separate browser smoke test is included for a machine with Playwright and Chromium. Never present a browser check as passed until executed successfully.
+Python unit and HTTP integration tests passed locally. The initial local Chromium launcher lacked the browser binary, but on December 24, 2026, both `validate` and `browser-smoke` passed in [GitHub Actions run #3](https://github.com/rewajoshi-ui/parallax/actions/runs/51547109347) (commit `7cc2c978ecb954176a150dcc685585c5f9c79a3f`). The browser log confirms successful end-to-end checks for a blocked release, fixed release, report export, fixture selection, and no horizontal overflow at a 390 px mobile viewport. Custom fixture import is covered through backend API integration tests, not a separate browser interaction test. This verifies the controlled demo, not production deployment.
 
 Reproduce with `python -m parallax.benchmark --repeats 10`.
