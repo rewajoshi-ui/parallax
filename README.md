@@ -2,7 +2,7 @@
 
 **Same request. Different reality.** A local developer tool for finding breaking changes that ordinary HTTP status checks can miss. It replays identical sanitized synthetic marketplace requests against a stable FastAPI service and a candidate version, validates both results, and blocks releases when a meaningful change is detected.
 
-This is an AI-assisted portfolio project by Rewa Joshi. The demonstration is intentionally bounded to a synthetic marketplace; it is not a production traffic recorder, network proxy or production deployment gate.
+The demonstration is intentionally bounded to a synthetic marketplace; it is not a production traffic recorder, network proxy or production deployment gate.
 
 ## Run locally (Windows / Anaconda Prompt)
 
