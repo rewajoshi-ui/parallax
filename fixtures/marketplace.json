@@ -1,0 +1,8 @@
+[
+ {"id":"stock-01","name":"Cheaper seller is out of stock","request":{"budget":100,"sellers":[{"id":"A","price":90,"days":3,"in_stock":true},{"id":"B","price":90,"days":1,"in_stock":true},{"id":"C","price":70,"days":2,"in_stock":false},{"id":"D","price":110,"days":1,"in_stock":true}]}},
+ {"id":"budget-02","name":"All stocked offers exceed budget","request":{"budget":80,"sellers":[{"id":"X","price":85,"days":1,"in_stock":true},{"id":"Y","price":50,"days":2,"in_stock":false}]}},
+ {"id":"tie-03","name":"Delivery resolves equal-price tie","request":{"budget":100,"sellers":[{"id":"A","price":90,"days":3,"in_stock":true},{"id":"B","price":90,"days":1,"in_stock":true}]}},
+ {"id":"empty-04","name":"Empty inventory returns no quote","request":{"budget":100,"sellers":[]}},
+ {"id":"edge-05","name":"Price equals budget","request":{"budget":100,"sellers":[{"id":"M","price":100,"days":1,"in_stock":true}]}},
+ {"id":"stable-06","name":"Stable ID resolves equal-price and delivery tie","request":{"budget":100,"sellers":[{"id":"B","price":60,"days":1,"in_stock":true},{"id":"A","price":60,"days":1,"in_stock":true}]}}
+]

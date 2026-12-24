@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parallax · Release verification</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark" aria-hidden="true">◈</span><span>parallax<span class="sublogo"> / LAB</span></span></a><span class="env"><i></i> LOCAL SANDBOX</span><a href="/docs" target="_blank" rel="noreferrer" class="api-link">API reference ↗</a></header>
+<main>
+<section class="intro">
+<div class="eyebrow"><span>01</span> RELEASE VERIFICATION / MARKETPLACE</div>
+<h1>Same request.<br><em>Different reality.</em></h1>
+<p>Replay identical requests against two API versions. Catch hidden changes before your next release gets anywhere near production.</p>
+<div class="flow"><span>01 <strong>Fixtures</strong></span><b>→</b><span>02 <strong>Dual replay</strong></span><b>→</b><span>03 <strong>Compare</strong></span><b>→</b><span>04 <strong>Release gate</strong></span></div>
+</section>
+<section class="controls" aria-label="Release configuration">
+<div class="field"><label for="baseline">CONTROL VERSION</label><div id="baseline" class="read-only"><i class="dot green"></i> v1 · Stable baseline</div></div>
+<div class="field"><label for="candidate">CANDIDATE VERSION</label><select id="candidate"><option value="stock-bug">v2 · Stock regression</option><option value="fixed">v2 · Fixed release</option><option value="budget-bug">v2 · Budget regression</option><option value="schema-bug">v2 · Schema regression</option><option value="error">v2 · Service outage</option></select></div>
+<button id="run" class="primary">▶ &nbsp; Run replay</button>
+</section>
+<section class="summary" aria-live="polite">
+<div id="gate-card" class="gate"><div class="tiny">RELEASE GATE</div><div id="gate" class="gate-text">NOT RUN</div><p id="gate-note">Choose a candidate and run the fixture suite.</p></div>
+<div class="metric"><div class="tiny">FIXTURES</div><strong id="total">06</strong><p>Local replay cases</p></div>
+<div class="metric"><div class="tiny">PASSED</div><strong id="passed">—</strong><p>Schema + behavior + diff</p></div>
+<div class="metric"><div class="tiny">BLOCKED</div><strong id="failed">—</strong><p>Release-breaking findings</p></div>
+</section>
+<section class="workspace"><aside class="scenario"><div class="section-label"><span>TEST SCENARIOS</span><span id="count">06</span></div><div class="fixture-actions"><label class="import">↑ Import JSON<input id="fixture-file" type="file" accept=".json,application/json" hidden></label><button id="reset-fixtures">Reset</button></div><p id="fixture-status" class="muted" role="status">6 built-in synthetic fixtures.</p><div id="scenario-list"></div></aside>
+<article class="inspection"><div class="section-label"><span>REQUEST INSPECTOR</span><button id="download" disabled>↓ Export report</button></div>
+<h2 id="case-title">Cheaper seller is out of stock</h2><p id="case-subtitle" class="muted">Choose a scenario, then run replay to inspect the responses.</p>
+<div class="request-panel"><div class="section-label"><span>POST /quote</span><span>same payload → both versions</span></div><div id="sellers"></div><details><summary>View raw request JSON</summary><pre id="request"></pre></details></div>
+<div class="comparison">
+<div class="pane"><div class="section-label"><span><i class="dot green"></i> BASELINE</span><span class="mono" id="before-status">—</span></div><pre id="before">Awaiting replay.</pre></div>
+<div class="pane"><div class="section-label"><span><i class="dot purple"></i> CANDIDATE</span><span class="mono" id="after-status">—</span></div><pre id="after">Awaiting replay.</pre></div>
+</div>
+<div class="findings"><div class="section-label"><span>RELEASE FINDINGS</span><span id="finding-count">—</span></div><div id="findings-list" class="muted">No results yet.</div></div>
+<div class="diff"><div class="section-label"><span>FIELD-LEVEL DIFF</span><span>trace_id ignored</span></div><div id="diff-list" class="muted">No results yet.</div></div>
+</article></section>
+<footer>PARALLAX / 0.1.0 <span>Local synthetic marketplace · No production traffic · AI-assisted portfolio project</span></footer>
+</main>
+<script src="/static/app.js"></script></body></html>

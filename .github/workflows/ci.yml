@@ -1,0 +1,32 @@
+name: Parallax CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m parallax.cli --candidate fixed
+      - name: Verify stock regression is blocked
+        run: |
+          set +e
+          python -m parallax.cli --candidate stock-bug
+          code=$?
+          test "$code" -eq 1
+      - run: python -m parallax.benchmark --repeats 3
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/browser_smoke.py

@@ -1,0 +1,47 @@
+{
+  "repeats_per_variant": 10,
+  "unique_fixtures": 6,
+  "variants": 5,
+  "fixture_evaluations": 300,
+  "confusion": {
+    "TP": 150,
+    "TN": 150,
+    "FP": 0,
+    "FN": 0
+  },
+  "per_variant": {
+    "fixed": {
+      "TP": 0,
+      "TN": 60,
+      "FP": 0,
+      "FN": 0
+    },
+    "stock-bug": {
+      "TP": 20,
+      "TN": 40,
+      "FP": 0,
+      "FN": 0
+    },
+    "budget-bug": {
+      "TP": 10,
+      "TN": 50,
+      "FP": 0,
+      "FN": 0
+    },
+    "schema-bug": {
+      "TP": 60,
+      "TN": 0,
+      "FP": 0,
+      "FN": 0
+    },
+    "error": {
+      "TP": 60,
+      "TN": 0,
+      "FP": 0,
+      "FN": 0
+    }
+  },
+  "median_suite_ms": 21.912,
+  "p95_suite_ms": 33.291,
+  "scope": "Repeated deterministic synthetic fixtures, in-process HTTP clients; suite includes baseline and candidate requests, validation and diff."
+}
